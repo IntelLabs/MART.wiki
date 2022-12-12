@@ -10,6 +10,22 @@ In general, to use one of those profilers, you need to set the **profiler** as t
 python -m mart experiment=COCO_TorchvisionFasterRCNN_Adv debug=profiler
 ```
 
+To specify which profiler you want to use, just edit the `<MART_REPO_DIR>/mart/configs/debug/profiler.yaml` setting the desired profiler's target:
+
+```YAML
+defaults:
+  - default.yaml
+
+trainer:
+  max_epochs: 1
+  profiler:
+    _target_: pytorch_lightning.profiler.SimpleProfiler
+    # _target_: pytorch_lightning.profiler.AdvancedProfiler
+    # _target_: pytorch_lightning.profiler.PyTorchProfiler
+    dirpath: ${paths.output_dir}
+    filename: profiler_log
+```
+
 ## Simple profiler
 
 It is used to just profile standard actions. The output that this profiler generated looks like:
