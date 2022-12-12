@@ -72,3 +72,37 @@ Profile stats for: [Strategy]SingleDeviceStrategy.training_step
       106    0.885    0.008    1.368    0.013 misc.py:53(forward)
        16    1.324    0.083    1.368    0.085 {built-in method torch._ops.torchvision.roi_align}
 ```
+
+## PyTorch profiler
+
+This profiler will inspect the cost of the different model's operations in the CPU and GPU.
+
+```
+FIT Profiler Report
+Profile stats for: records
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          ProfilerStep*        13.55%       14.901s        66.11%       72.705s       18.176s             4  
+                        [pl][profile]run_training_batch         0.00%       2.232ms        33.87%       37.249s       37.249s             1  
+[pl][profile][LightningModule]LitModular.optimizer_s...         0.00%      82.000us        33.87%       37.247s       37.247s             1  
+                                Optimizer.step#SGD.step        20.36%       22.389s        33.87%       37.247s       37.247s             1  
+           [pl][module]mart.nn.nn.SequentialDict: model         0.00%       3.154ms        33.11%       36.412s       12.137s             3  
+[pl][module]mart.models.dual_mode.DualModeGeneralize...         0.00%     254.000us        33.10%       36.402s       12.134s             3  
+[pl][module]torchvision.models.detection.faster_rcnn...         0.03%      28.232ms        33.10%       36.402s       12.134s             3  
+[pl][profile][Strategy]SingleDeviceStrategy.backward...         0.01%      16.120ms        32.50%       35.743s       17.872s             2  
+autograd::engine::evaluate_function: ConvolutionBack...         0.29%     321.425ms        26.89%       29.574s     227.495ms           130  
+                                   ConvolutionBackward0         0.00%       1.326ms        25.96%       28.550s     219.617ms           130  
+                             aten::convolution_backward        25.95%       28.537s        25.96%       28.549s     219.606ms           130  
+                                           aten::conv2d         0.00%       1.550ms        25.50%       28.047s     102.735ms           273  
+                                      aten::convolution         0.08%      85.462ms        25.50%       28.045s     102.730ms           273  
+                                     aten::_convolution         0.00%       4.503ms        25.42%       27.960s     102.417ms           273  
+                               aten::mkldnn_convolution        25.41%       27.945s        25.42%       27.955s     102.400ms           273  
+[pl][profile][Strategy]SingleDeviceStrategy.validati...         0.00%     203.000us        19.60%       21.556s       10.778s             2  
+[pl][module]torchvision.models.detection.backbone_ut...         0.02%      21.056ms        19.08%       20.983s        6.994s             3  
+[pl][profile][Strategy]SingleDeviceStrategy.training...         0.00%       1.005ms        13.51%       14.858s       14.858s             1  
+[pl][module]torchvision.models._utils.IntermediateLa...         0.04%      49.051ms        13.11%       14.412s        4.804s             3  
+[pl][module]torchvision.models.detection.rpn.RegionP...         0.05%      52.628ms        10.12%       11.124s        1.854s             6  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 109.970s
+```
