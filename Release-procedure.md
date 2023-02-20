@@ -16,3 +16,12 @@ git push origin --tags
 ```
 6. Create a new [release at MART](https://github.com/IntelLabs/MART/releases), putting as title **MART v<X.Y.Z>** and, in the description field, list all the changes included in this new version.
 
+## Version naming convention
+```
+X.Y.Z
+^ ^ ^
+| | |
+| | +--- Minor bugs or changes.
+| +----- Minor features, major bug fixes.
++------- Major version, significant change in the MART's API, change in some important dependency.
+```
